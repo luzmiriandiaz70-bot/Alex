@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #111; color: white; font-family: sans-serif; text-align: center; margin: 0; }
+        
+        /* DISEÑO DEL LANZADOR */
+        .header { background: #ff0000; padding: 20px; box-shadow: 0 5px 15px rgba(255,0,0,0.3); }
+        .btn-launch { 
+            background: linear-gradient(45deg, #ff0000, #990000); color: white; 
+            border: none; padding: 20px 40px; border-radius: 50px; 
+            font-size: 18px; font-weight: bold; margin-top: 50px; cursor: pointer;
+        }
+
+        /* PANEL FLOTANTE (ESTILO INYECTADO) */
+        #floating-menu {
+            position: fixed; top: 100px; left: 10px; width: 45px; height: 45px;
+            background: rgba(255,0,0,0.6); border: 2px solid #fff; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1000; cursor: move; font-size: 10px; font-weight: bold;
+        }
+
+        #options-box {
+            position: fixed; top: 20%; left: 50%; transform: translateX(-50%);
+            width: 250px; background: rgba(0,0,0,0.95); border: 2px solid #ff0000;
+            border-radius: 15px; padding: 20px; display: none; z-index: 999;
+        }
+
+        /* MIRA ROJA FIX */
+        #crosshair {
+            position: fixed; top: 50%; left: 50%; width: 8px; height: 8px;
+            background: red; border-radius: 50%; transform: translate(-50%, -50%);
+            box-shadow: 0 0 8px red; display: none; pointer-events: none; z-index: 10001;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>ALEX MULTI-MOD 🗿</h1>
+    </div>
+
+    <button class="btn-launch" onclick="launchGame()">🚀 INICIAR FREE FIRE</button>
+    <p style="color: #666; font-size: 12px; margin-top: 10px;">(El panel se activará al presionar el icono flotante)</p>
+
+    <div id="floating-menu" onclick="showMenu()">ALEX</div>
+
+    <div id="options-box">
+        <h3 style="color:red">PANEL V8.0</h3>
+        <hr border="1" color="#333">
+        <p>Mira Fija: <input type="checkbox" id="miraCheck" onclick="toggleMira()"></p>
+        <p>DPI Optimizado: <input type="checkbox" checked></p>
+        <button onclick="showMenu()" style="width:100%; padding:10px; background:red; border:none; color:white; border-radius:5px;">CERRAR</button>
+    </div>
+
+    <div id="crosshair"></div>
+
+    <script>
+        function showMenu() {
+            let box = document.getElementById('options-box');
+            box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function toggleMira() {
+            let mira = document.getElementById('crosshair');
+            mira.style.display = (document.getElementById('miraCheck').checked) ? 'block' : 'none';
+        }
+
+        function launchGame() {
+            alert("Iniciando entorno Multi-App... Abre Free Fire ahora.");
+            // En una app real, aquí se usaría un Intent de Android para abrir el juego
+            // Por ahora, esto activa el modo panel para que flote sobre el juego.
+            document.getElementById('floating-menu').style.display = 'flex';
+        }
+    </script>
+
+</body>
+  </html>
